@@ -160,7 +160,7 @@ void loop(){
      <div class="split">
        <div>
          <h3>What they do</h3>
-         <p>Two OLED displays are used to display the time, date,
+         <p>Two OLED screens are used to display the time, date,
            and custom graphics inside the speedometer housing.</p>
          <p>The Arduino uses the Adafruit GFX and SSD1351 libraries
            to control the time and date display. The code puts
@@ -188,48 +188,63 @@ void loop(){
            </table>
          </div>
 
-            <h3>How we tested it</h3>
-            <p>The LED fades smoothly up and down about once every seven seconds (360 steps of 20&nbsp;ms), with no visible flicker.</p>
+            <h3>How it works in the code</h3>
+            <p>The display code converts the time from 24-hour to
+              12-hour format and calculates the width of the text
+              so that it is centered on the screen. The time is
+              displayed in blue, while the bottom line alternates
+              between the date, weekday, and FORD TOUGH in white.
+              Only the necessary portions of the screen are redrawn
+              when the displayed information changes.</p>
 
             <details class="code">
-              <summary>code/02_led_pwm.py</summary>
-<pre><code class="language-python"># Component 02: LED brightness with pulse width modulation (PWM)
-# Makes an LED "breathe" by switching it on and off 1000 times a second.
-# Wiring: GP16 -&gt; LED long leg, LED short leg -&gt; GND (through the breadboard).
-from machine import Pin, PWM
-import time
-import math
+              <summary>OLED display formatting and graphics</summary>
+<pre><code class="language-cpp">// Time (HH:MM), centered, static colon
+void drawTime(int h24, int m){
+  int h12 = h24 % 12; if (h12 == 0) h12 = 12;
+  char buf[8];
+  snprintf(buf, sizeof(buf), "%d:%02d", h12, m);
+  String s(buf);
 
-led_pwm = PWM(Pin(16))
-led_pwm.freq(1000) # Set frequency to 1kHz to modulate brightness
+  int w = textW(s, SIZE_TIME);
+  int h = textH(SIZE_TIME);
+  int x = (WIDTH - w)/2;
 
+  display.fillRect(0, TIME_Y, WIDTH, h, COLOR_BG);
+  display.setTextSize(SIZE_TIME);
+  display.setTextColor(COLOR_TIME);
+  display.setCursor(x, TIME_Y);
+  display.print(s);
+}
 
-# Smooth sine wave breathing effect
-while True:
+// Bottom line: "AUG 9th"
+void drawDateLine(int month, int day){
+  const char* mo = MONTH3[(month-1) % 12];
+  const char* suffix = getOrdinalSuffix(day);
+  char buf[12];
+  snprintf(buf, sizeof(buf), "%s %d%s", mo, day, suffix);
+  String s(buf);
 
-    for i in range(360):
-        # Create sine wave from 0 to 1
-        brightness = (math.sin(math.radians(i)) + 1) / 2
-        # Convert to 16-bit PWM value
-        duty = int(0.5*brightness * 65535)
-        led_pwm.duty_u16(duty)
-        time.sleep(0.02)  # 20ms for smooth effect</code></pre>
+  int w = textW(s, SIZE_DATE);
+  int h = textH(SIZE_DATE);
+  int x = (WIDTH - w)/2;
+
+  display.fillRect(0, DATE_Y, WIDTH, h, COLOR_BG);
+  display.setTextSize(SIZE_DATE);
+  display.setTextColor(COLOR_DATE);
+  display.setCursor(x, DATE_Y);
+  display.print(s);
+}</code></pre>
             </details>
-            <a class="code-link" href="code/02_led_pwm.py">Download 02_led_pwm.py</a>
+            <a class="code-link" href="code/sketch_aug7a.ino">Download full Arduino clock code</a>
           </div>
         </div>
         <h3 class="sequence-title">Step by step</h3>
           <ol class="sequence">
             <li><figure class="frame">
-              <a class="zoom" href="media/led-legs.jpg" title="Open full size"><img src="media/led-legs.jpg" alt="A red LED with its two legs labeled: the longer leg goes to the signal pin, the shorter leg to ground." loading="lazy"></a>
-              <figcaption>The long leg goes toward the signal pin, the short leg to ground. Flipped, the LED stays dark.</figcaption>
+              <a class="zoom" href="media/OLED Screen Time.JPG" title="Open full size"><img src="media/OLED Screen Time.JPG" alt="OLED time display"></a>
+              <figcaption>Reconstruction of the OLED screen displaying the time and date.</figcaption>
             </figure></li>
-            <li>
-              <!-- VIDEO: <div class="video"><video controls playsinline preload="metadata" src="media/led-pwm.mp4"></video></div> -->
-              <div class="video-slot" role="img" aria-label="Placeholder for a video of the LED breathing">
-                <div><div class="play">&#9654;</div><p><strong>Video: the LED fading in and out</strong><br><code>media/led-pwm.mp4</code></p></div>
-              </div>
-            </li>
           </ol>
       </article>
 
