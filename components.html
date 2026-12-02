@@ -138,58 +138,55 @@ void loop(){
         <h3 class="sequence-title">Step by step</h3>
           <ol class="sequence">
             <li><figure class="frame">
-              <a class="zoom" href="media/pot-mount.jpg" title="Open full size"><img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." loading="lazy"></a>
-              <figcaption>Stand clamped under the bench so the arm swings without hitting anything.</figcaption>
+              <a class="zoom" href="media/Wiring the RTC.JPG" title="Open full size"><img src="media/Wiring the RTC.JPG" alt="RTC wiring"></a>
+              <figcaption>The RTC module wired to the breadboard.</figcaption>
             </figure></li>
             <li><figure class="frame">
-              <a class="zoom" href="media/pot-wire-gnd.jpg" title="Open full size"><img src="media/pot-wire-gnd.jpg" alt="A jumper from the potentiometer's left pin to a GND pin on the Pico board." loading="lazy"></a>
-              <figcaption>Left pin to <code>GND</code>.</figcaption>
+              <a class="zoom" href="media/Wiring and parts.JPG" title="Open full size"><img src="media/Wiring and parts.JPG" alt="RTC inside the housing"></a>
+              <figcaption>The RTC installed inside the speedometer housing.</figcaption>
             </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/pot-wire-3v3.jpg" title="Open full size"><img src="media/pot-wire-3v3.jpg" alt="A jumper from the potentiometer's right pin to the 3V3 pin." loading="lazy"></a>
-              <figcaption>Right pin to <code>3V3</code>.</figcaption>
-            </figure></li>
-            <li><figure class="frame">
-              <a class="zoom" href="media/pot-wire-signal.jpg" title="Open full size"><img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." loading="lazy"></a>
-              <figcaption>Center pin to <code>GP26</code>, where the reading is taken.</figcaption>
-            </figure></li>
-            <li>
-              <!-- VIDEO: when you have the clip, delete the .video-slot div below and use:
-                   <div class="video"><video controls playsinline preload="metadata" src="media/potentiometer.mp4"></video></div> -->
-              <div class="video-slot" role="img" aria-label="Placeholder for a video of the angle readings">
-                <div><div class="play">&#9654;</div><p><strong>Video: angle readings streaming as we move the arm</strong><br><code>media/potentiometer.mp4</code></p></div>
-              </div>
-            </li>
           </ol>
       </article>
 
-      <article class="component" id="led-pwm">
-        <header class="component-head">
-          <span class="component-num">02</span>
-          <div>
-            <p class="eyebrow">Output</p>
-            <h2>LED with pulse width modulation</h2>
-          </div>
-          <span class="status ok">Working</span>
-        </header>
-        <div class="split">
-          <div>
-            <h3>What it does</h3>
-            <p>A pin on the Pico is either fully on or fully off, so it can&rsquo;t output &ldquo;half power&rdquo; directly. Pulse width modulation (PWM) fakes it by switching the pin on and off very fast, here 1000 times a second. The fraction of each cycle spent on, the <em>duty cycle</em>, sets the average power, so the LED looks brighter or dimmer.</p>
-            <p>Our code sweeps the duty cycle along a sine wave so the LED &ldquo;breathes.&rdquo; We use exactly the same idea in the final demo to set the fan&rsquo;s power.</p>
-          </div>
-          <div>
-            <h3>Wiring</h3>
-            <p>An LED only conducts one way: current flows in through the long leg (the anode) and out through the short leg (the cathode).</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>LED leg</th><th>Connects to</th></tr></thead>
-                <tbody>
-                  <tr><td>Long leg (anode)</td><td><code>GP16</code></td></tr>
-                  <tr><td>Short leg (cathode)</td><td><code>GND</code></td></tr>
-                </tbody>
-              </table>
-            </div>
+   <article class="component" id="led-pwm">
+     <header class="component-head">
+       <span class="component-num">02</span>
+       <div>
+         <p class="eyebrow">Output</p>
+         <h2>OLED displays</h2>
+       </div>
+       <span class="status ok">Working</span>
+     </header>
+     <div class="split">
+       <div>
+         <h3>What they do</h3>
+         <p>Two OLED displays are used to display the time, date,
+           and custom graphics inside the speedometer housing.</p>
+         <p>The Arduino uses the Adafruit GFX and SSD1351 libraries
+           to control the time and date display. The code puts
+           the time in a 12-hour format, centered, and
+           controls its color and size (blue because that's my favorite color). The second display is
+           used to show custom Ford graphics.</p>
+       </div>
+       <div>
+         <h3>Wiring</h3>
+         <p>The time and date display communicates with the Arduino
+           Uno using the SPI communication protocol. This allows
+           the Arduino to send text and graphical information
+           to the display.</p>
+         <div class="table-wrap">
+           <table>
+             <thead><tr><th>OLED pin</th><th>Arduino Uno pin</th></tr></thead>
+             <tbody>
+               <tr><td>GND</td><td><code>GND</code></td></tr>
+               <tr><td>SCLK (Clock)</td><td><code>13</code></td></tr>
+               <tr><td>MOSI (Data)</td><td><code>11</code></td></tr>
+               <tr><td>CS (Chip Select)</td><td><code>10</code></td></tr>
+               <tr><td>DC (Data/Command)</td><td><code>8</code></td></tr>
+               <tr><td>RST (Reset)</td><td><code>9</code></td></tr>
+             </tbody>
+           </table>
+         </div>
 
             <h3>How we tested it</h3>
             <p>The LED fades smoothly up and down about once every seven seconds (360 steps of 20&nbsp;ms), with no visible flicker.</p>
