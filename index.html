@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- EDIT: your project name | your group name -->
   <title>Vintage Speedometer Clock | Mia Sosa</title>
-  <meta name="description" content="A clock housed in a vintage Ford speedometer using a real-time lock, two LED screens, and an Arduino UNO R3.">
+  <meta name="description" content="A clock housed in a vintage Ford speedometer using a real-time lock, two OLED screens, and an Arduino UNO R3.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4570e'/%3E%3Cpath d='M6 11h20M16 11v12M11 23h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
       <div>
         <p class="eyebrow">ENGR 1050 final project &middot; Fall 2026</p>
         <h1> A clock made from a vintage Ford speedometer</h1>
-        <p class="lede">I built a clock housed in the speedometer of a vintage Ford truck. A real-time clock keeps track of time and date even when the clock isn't plugged in. One LED screen displays the time and date, while another screen alternates between the Ford logo and "Ford Tough." The speedometer is repainted to a nice blue color scheme.</p>
+        <p class="lede">I built a clock housed in the speedometer of a vintage Ford truck. A real-time clock keeps track of time and date even when the clock isn't plugged in. One OLED screen displays the time and date, while another screen alternates between the Ford logo and "Ford Tough." The speedometer is repainted to a nice blue color scheme.</p>
         <ul class="chips">
           <li>Arudino UNO R3</li>
           <li>Realt-time clock</li>
@@ -64,12 +64,12 @@
         <li>
           <p class="eyebrow">Goal</p>
           <!-- EDIT: one or two sentences on what you set out to build -->
-          <p>A clock that would display an accurate time and date, as well as a fun message, all inside a vintage speedometer.</p>
+          <p>A clock that would display an accurate time and date, as well as a fun message, all inside a vintage speedometer. I also wanted to repurpose the speedometer needle as a second hand that bounced from one end of the gauge to the other every second.</p>
         </li>
         <li>
-          <p class="eyebrow">What we achieved</p>
+          <p class="eyebrow">What I achieved</p>
           <!-- EDIT: be honest. Partial success is fine; say what works and what doesn't yet. -->
-          <p>The whole clock works exactly as intended. The time is accurate, with a drift that's so small it's not noticeable unless on a very large timescale. The two images display at the right size and color, alternating every few seconds.</p>
+          <p>The clock mechanism works exactly as intended. The time is accurate, with a drift that's so small it's not noticeable unless on a very large timescale. The two images display at the right size and color, alternating every few seconds. However I was not able to get the needle to work as a second hand. I attempted to use a motor, and was able to get it to sweep the right distance in the right time. but there wasn't enough clearance between the gauge face and the rest of the housing. The needle kept getting caught, so I left that feature out.</p>
         </li>
       </ul>
     </div>
@@ -108,8 +108,9 @@
             <tbody>
               <tr><th scope="row">Controller</th><td>Arduino UNO R3, MicroPython</td></tr>
               <tr><th scope="row">Clock</th><td>Real-time clock</td></tr>
-              <tr><th scope="row">Displays</th><td>Two LED screens</td></tr>
-              <tr><th scope="row">Housing</th><td>Old Ford truck speedometer, repainted.</td></tr>
+              <tr><th scope="row">Displays</th><td>Two 1.5inch RGB OLED Modules</td></tr>
+              <tr><th scope="row">Housing</th><td>Old Ford truck speedometer, repainted</td></tr>
+              <tr><th scope="row">Motor</th><td>Servomotor to move the needle as a second hand. Not fully funcional yet</td></tr>
             </tbody>
           </table>
         </div>
@@ -118,9 +119,10 @@
           <ul class="checklist">
             <li>Arduino UNO R3 breadboard kit and USB cable</li>
             <li>RTC</li>
-            <li>Two LED screens</li>
+            <li>Two 1.5inch RGB OLED Modules</li>
             <li>Vintage Ford truck speedometer</li>
             <li>USB cable</li>
+            <li>Servomotor</li>
           </ul>
         </div>
       </div>
@@ -134,13 +136,13 @@
         <a class="card" href="components.html">
           <p class="eyebrow">Page 2</p>
           <h2>Components</h2>
-          <p>The four parts we tested one at a time before building the full system, each with its wiring, code, and evidence that it works.</p>
+          <p>The four parts I tested one at a time before building the full system, each with its wiring, code, and evidence that it works.</p>
           <span class="go">See the components &rarr;</span>
         </a>
         <a class="card" href="demo.html">
           <p class="eyebrow">Page 3</p>
           <h2>Final demo</h2>
-          <p>The hover test: what the system does, how we built it, the simulation that guided it, and what is still left to fix.</p>
+          <p>The finished clock: what the system does, how I built it, and what's still left to fix.</p>
           <span class="go">Watch the demo &rarr;</span>
         </a>
       </div>
@@ -151,9 +153,9 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Team</p>
-        <h2>Team Hover</h2>
-        <p>We are a group of first-year engineering students in ENGR 1050, Introduction to Scientific Computing, at the University of Pennsylvania. We have chosen to list our group name only.</p>
+        <p class="eyebrow">Mia Sosa</p>
+        <h2>Vintage Clock</h2>
+        <p>I am a senior engineering student in ENGR 1050, Introduction to Scientific Computing, at the University of Pennsylvania.</p>
       </div>
     </div>
   </section>
