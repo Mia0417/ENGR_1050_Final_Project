@@ -8,16 +8,16 @@
 
 /* ---------- THEME (light) ---------- */
 :root {
-  --bg:          #f5f6f8;   /* page background */
-  --surface:     #ffffff;   /* cards and panels */
-  --surface-2:   #eef1f5;   /* subtle fills: table headers, chips */
-  --ink:         #0d1726;   /* main text */
-  --muted:       #586379;   /* secondary text, captions */
-  --line:        #dce1e9;   /* borders and dividers */
+   --bg:          #e5eff6;
+  --surface:     #faf8f2;
+  --surface-2:   #c9deec;
+  --ink:         #142e46;
+  --muted:       #4d657a;
+  --line:        #b8cddd;
 
-  --accent:      #e4570e;   /* signal orange: links, highlights, numbers */
-  --accent-ink:  #ffffff;   /* text on top of the accent color */
-  --accent-soft: #fdeee4;   /* pale accent for backgrounds */
+  --accent:      #326b9a;
+  --accent-ink:  #ffffff;
+  --accent-soft: #d6e7f4;
 
   --ok:          #18804a;   --ok-soft:   #e3f3ea;   /* "working" badges */
   --warn:        #a85f00;   --warn-soft: #fbf0d9;   /* "partial" badges, cautions */
@@ -25,11 +25,11 @@
   --code-bg:     #0f1826;   /* code blocks stay dark in both themes */
   --code-ink:    #e4ebf5;
 
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+   --font-sans: "Trebuchet MS", Arial, sans-serif;
+  --font-mono: "Courier New", monospace;
 
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(13, 23, 38, .05), 0 10px 30px rgba(13, 23, 38, .06);
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(20, 46, 70, .12);
   --maxw: 1120px;
 }
 
@@ -581,4 +581,22 @@ mark.todo {
 @media (max-width: 480px) {
   .sequence { grid-template-columns: minmax(0, 1fr); }
   .sequence > li:has(.video-slot), .sequence > li:has(.video) { grid-column: auto; }
+}
+h1 {
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+}
+
+.frame {
+  border: 2px solid var(--line);
+  border-bottom: 5px solid var(--accent);
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
 }
