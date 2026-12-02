@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Components | Vintage Speedometer Clock</title>
-  <meta name="description" content="Each component of the Hover project tested on its own: potentiometer, PWM LED, transistor switch, and button interface.">
+  <meta name="description" content="Each component of the clock and how I built it: RTC, OLED screens, and housing.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23326b9a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='22' font-weight='bold' text-anchor='middle' fill='white'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html"><span class="brand-mark">TH</span>Team Hover</a>
+    <a class="brand" href="index.html"><span class="brand-mark">SC</span>Mia Sosa</a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html">Overview</a>
       <a href="components.html" aria-current="page">Components</a>
@@ -30,7 +30,7 @@
     <div class="container">
       <p class="eyebrow">Demonstration of components</p>
       <h1>Every part, tested on its own</h1>
-      <p class="lede">Before connecting anything to the battery, we got each component working by itself. For each one: what it is, how we wired it, the code we ran, and photos and video showing it working as expected.</p>
+      <p class="lede">Before putting anything into the housing, I got it wired and working on its own. For each one: what it is, how I wired it, the code I ran, and photos and video showing it working as expected.</p>
     </div>
   </section>
 
@@ -41,10 +41,9 @@
         <table class="index-table">
           <thead><tr><th>#</th><th>Component</th><th>Role in the project</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>01</td><td><a href="#potentiometer">Potentiometer angle sensor</a></td><td>Measures the arm&rsquo;s angle</td><td><span class="status ok">Working</span></td></tr>
-            <tr><td>02</td><td><a href="#led-pwm">LED with PWM</a></td><td>Practice for variable motor power</td><td><span class="status ok">Working</span></td></tr>
-            <tr><td>03</td><td><a href="#transistor">Transistor switch</a></td><td>Switches battery power to the motor</td><td><span class="status ok">Working</span></td></tr>
-            <tr><td>04</td><td><a href="#interface">Button and LED interface</a></td><td>Lets a user set the target angle</td><td><span class="status warn">Works alone</span></td></tr>
+            <tr><td>01</td><td><a href="#potentiometer">RTC</a></td><td>Records the time and date from my computer and stores it to display on the OLED screen</td><td><span class="status ok">Working</span></td></tr>
+            <tr><td>02</td><td><a href="#led-pwm">OLED Screens</a></td><td>Display date, time, and a fun image and message</td><td><span class="status ok">Working</span></td></tr>
+            <tr><td>03</td><td><a href="#transistor">Servomotor</a></td><td>Moves the speedometer needle from one side of the gauge to the other once every second, acting as a seond hand</td><td><span class="status ok">Works along</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -59,56 +58,81 @@
         <header class="component-head">
           <span class="component-num">01</span>
           <div>
-            <p class="eyebrow">Sensor</p>
-            <h2>Potentiometer angle sensor</h2>
+            <p class="eyebrow">Clock</p>
+            <h2>Real-time clock</h2>
           </div>
           <span class="status ok">Working</span>
         </header>
         <div class="split">
           <div>
             <h3>What it does</h3>
-            <p>A potentiometer is a knob whose resistance changes as it turns. Ours sits at the arm&rsquo;s pivot, so the arm&rsquo;s angle sets the voltage on its middle pin. The Pico&rsquo;s analog-to-digital converter (ADC) on GP26 reads that voltage as a number from 0 to 65535.</p>
-            <p>To turn the number into degrees, we recorded the reading with the arm at 0&deg; and at 90&deg; and interpolated between them:</p>
-            <p class="equation">&theta; = 90&deg; &times; (reading &minus; reading at 0&deg;) / (reading at 90&deg; &minus; reading at 0&deg;)</p>
+            <p>A real-time clock (RTC) is an electronic component that keeps track of the current time and date independently of the Arduino. The DS1307 has a backup battery that allows it to continue keeping time even when the Arduino is disconnected from power.</p>
+            <p>The RTC communicates with the Arduino Uno using the I²C communication protocol. Using the RTClib library, the Arduino retrieves the current time and date and uses this information to update the display.</p>
+            <p>The RTC only needs to be set initially. After that, it continues keeping time without needing to be reset each time the clock is plugged in.
             <p>On our rig those two readings were 34000 and 9200. The reading goes <em>down</em> as the angle goes up, which the formula handles automatically.</p>
           </div>
           <div>
             <h3>Wiring</h3>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Potentiometer pin</th><th>Pico pin</th></tr></thead>
+                <thead><tr><th>DS1307 pin</th><th>Arduino UNO pin</th></tr></thead>
                 <tbody>
-                  <tr><td>Left</td><td><code>GND</code></td></tr>
-                  <tr><td>Right</td><td><code>3V3</code></td></tr>
-                  <tr><td>Center (wiper)</td><td><code>GP26</code>, an ADC pin</td></tr>
+                  <tr><td>VCC</td><td><code>5V</code></td></tr>
+                  <tr><td>GND</td><td><code>GND</code></td></tr>
+                  <tr><td>SDA (serial data)</td><td><code>A4</td></tr>
+                  <tr><td>SCL (serial clock)</td><td><code>A5</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>How we tested it</h3>
-            <p>We held the arm at &minus;60&deg;, 0&deg;, and 60&deg; and checked that the angle printed in Thonny matched each time.</p>
+                        <h3>How it works in the code</h3>
+            <p>The RTC is initialized during setup. If the Arduino cannot
+              communicate with the RTC, an error message is displayed on
+              the OLED screen. The Arduino continuously retrieves the
+              current time and date from the RTC, only redrawing the
+              time when the minute or hour changes.</p>
 
             <details class="code">
-              <summary>code/01_potentiometer.py</summary>
-<pre><code class="language-python"># Component 01: potentiometer angle sensor
-# Streams the pendulum angle to the Thonny shell.
-# Wiring: left pin -&gt; GND, right pin -&gt; 3V3, center pin -&gt; GP26 (an ADC pin).
-from machine import ADC, Pin
-import time
+              <summary>RTC initialization and time retrieval</summary>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;RTClib.h&gt;
 
-potentiometer = ADC(Pin(26))
+RTC_DS1307 rtc;
 
-# Calibration: the raw readings at 0 and 90 degrees (measure these for your rig)
-theta0 = 34000
-theta90 = 9200
+void setup(){
+  Wire.begin();
+  display.begin();
+  display.setRotation(2);
+  display.fillScreen(COLOR_BG);
 
-while True:
-    pot_value = potentiometer.read_u16()  # raw reading, 0-65535
-    theta_value = 90.0*(pot_value-theta0)/(theta90-theta0)
-    print("Potentiometer value:", pot_value, "Angle:", theta_value)
-    time.sleep(0.1)</code></pre>
+  if (!rtc.begin()){
+    display.setTextSize(2);
+    display.setTextColor(RGB565(255,0,0));
+    display.setCursor(6, HEIGHT/2 - 8);
+    display.print("RTC ERROR");
+    while(1);
+  }
+
+  DateTime now = rtc.now();
+  drawTime(now.hour(), now.minute());
+
+  prevHour = now.hour();
+  prevMin  = now.minute();
+}
+
+void loop(){
+  DateTime now = rtc.now();
+
+  if (now.hour()!=prevHour || now.minute()!=prevMin){
+    drawTime(now.hour(), now.minute());
+    prevHour = now.hour();
+    prevMin  = now.minute();
+  }
+
+  delay(30);
+}</code></pre>
             </details>
-            <a class="code-link" href="code/01_potentiometer.py">Download 01_potentiometer.py</a>
+            <a class="code-link" href="code/sketch_aug7a.ino">Download full Arduino clock code</a>
           </div>
         </div>
         <h3 class="sequence-title">Step by step</h3>
