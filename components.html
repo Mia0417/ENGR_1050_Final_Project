@@ -42,7 +42,7 @@
           <thead><tr><th>#</th><th>Component</th><th>Role in the project</th><th>Status</th></tr></thead>
           <tbody>
             <tr><td>01</td><td><a href="#potentiometer">RTC</a></td><td>Records the time and date from my computer and stores it to display on the OLED screen</td><td><span class="status ok">Working</span></td></tr>
-            <tr><td>02</td><td><a href="#led-pwm">OLED Screens</a></td><td>Display date, time, and a fun image and message</td><td><span class="status ok">Working</span></td></tr>
+            <tr><td>02</td><td><a href="#led-pwm">OLED Screens</a></td><td>Display date, time, day of the week and a fun image and message</td><td><span class="status ok">Working</span></td></tr>
             <tr><td>03</td><td><a href="#transistor">Housing</a></td><td>The repainted speedometer that serves as the housing for all the parts</td><td><span class="status ok">Working</span></td></tr>
           </tbody>
         </table>
@@ -160,7 +160,7 @@ void loop(){
      <div class="split">
        <div>
          <h3>What they do</h3>
-         <p>Two OLED screens are used to display the time, date,
+         <p>Two OLED screens are used to display the time, date, day of the week
            and custom graphics inside the speedometer housing.</p>
          <p>The Arduino uses the Adafruit GFX and SSD1351 libraries
            to control the time and date display. The code puts
