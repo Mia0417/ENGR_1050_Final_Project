@@ -63,7 +63,7 @@
         <li>
           <div>
             <h3>Integrating the electronics</h3>
-            <p>The OLED displays are positioned behind the front face of the speedometer. The Arduino boards, RTC, breadboard, and associated wiring are located behind the displays. The limited space inside the original housing required careful positioning of the electronic components.</p>
+            <p>The OLED displays are positioned behind the front face of the speedometer. The Arduino boards, RTC, breadboard, and associated wiring are located behind the displays. The small space inside the original housing required careful positioning of the electronic components and a lot of tape.</p>
           </div>
           <figure class="frame">
             <a class="zoom" href="media/Final Wiring.JPG" title="Open full size"><img src="media/Final Wiring.JPG" alt="Internal wiring and electronics"></a>
@@ -73,17 +73,17 @@
         <li>
           <div>
             <h3>Closing the housing</h3>
-            <p>A plastic container was attached to the back of the speedometer housing to enclose the Arduino boards, breadboard, and wiring. This provided additional space for the electronics without altering the appearance of the front of the speedometer.</p>
+            <p>I attached a plastic container to the back of the speedometer housing to keep the Arduino boards, breadboard, and wiring inside. It added space to the whole setup but it's not visible from the front of the clock, which is good because it's ugly.</p>
           </div>
           <figure class="frame">
             <a class="zoom" href="media/Back of Housing.JPG" title="Open full size"><img src="media/Back of Housing.JPG" alt="Rear enclosure of the clock"></a>
-            <figcaption>The completed rear enclosure attached to the speedometer housing.</figcaption>
+            <figcaption>The completed back container attached to the speedometer housing.</figcaption>
           </figure>
         </li>
         <li>
           <div>
             <h3>Powering the clock</h3>
-            <p>The Arduino boards are powered through USB cables connected to a wall adapter. The cables are routed through existing openings in the back of the speedometer housing. The clock begins displaying the time and graphics automatically when connected to power.</p>
+            <p>The Arduino boards are powered through USB cables connected to a wall adapter. The cables go through existing openings in the back of the speedometer housing. The clock begins displaying the time and graphics automatically when connected to power.</p>
           </div>
           <figure class="frame">
             <a class="zoom" href="media/How it Powers.JPG" title="Open full size"><img src="media/How it Powers.JPG" alt="USB power connections"></a>
@@ -137,8 +137,8 @@
       <div>
         <p class="eyebrow">Next steps</p>
         <h2>Future improvements</h2>
-        <p>My original design included a servo motor that would move the speedometer needle to indicate the seconds. This would combine an analog second hand with the digital time display while incorporating more of the original speedometer's functionality.</p>
-        <p>However, there was insufficient clearance between the needle and the OLED display. When the servo motor moved the needle, it collided with the display and could not move freely. As a result, this feature was not included in the final assembly.</p>
+        <p>My original design included a servo motor that would sweep the speedometer needle across the gauge once per second. This would combine an analog second hand with the digital time display while incorporating more of the original speedometer's functionality.</p>
+        <p>However, there wasn't enough clearance between the needle and the OLED display. When the servo motor moved the needle, it collided with the display and kept getting stuck, so I left it out of the final product.</p>
         <ul class="checklist">
           <li><strong>Redesign the needle mounting mechanism</strong> to provide sufficient clearance between the needle and the OLED display.</li>
           <li><strong>Reintegrate the servo motor</strong> and synchronize the needle position with the seconds reported by the RTC.</li>
