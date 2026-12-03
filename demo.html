@@ -27,10 +27,10 @@
     <div class="container">
       <p class="eyebrow">Final demo</p>
       <h1>The finished speedometer clock</h1>
-      <p class="lede">The completed clock combines a vintage Ford speedometer with modern electronics. The OLED displays show the current time, date, and custom Ford graphics.</p>
+      <p class="lede">The completed clock combines a vintage Ford speedometer with modern electronics. The left OLED continuously displays the current time, while a second line alternates between the date, day of the week, and FORD TOUGH. The right OLED displays custom Ford graphics.</p>
       <div style="margin-top:32px">
         <div class="video">
-          <video controls playsinline preload="metadata" src="media/final-demo.mp4"></video>
+          <video controls playsinline preload="metadata" poster="media/Best speedometer pic.JPG" src="media/Demo video.MOV"></video>
         </div>
       </div>
     </div>
@@ -41,13 +41,56 @@
       <div>
         <p class="eyebrow">Functionality</p>
         <h2>How it works</h2>
-        <p>When the clock is plugged in, the Arduino initializes the OLED displays and communicates with the RTC to retrieve the current time and date.</p>
-        <p>The time display updates as the minutes change, while the other displayed content alternates automatically. The RTC's backup battery allows it to retain the time even when the clock is disconnected from power.</p>
+        <p>When the clock is plugged in, the Arduino boards initialize the OLED displays. The RTC provides the current time and date to the timekeeping program.</p>
+        <p>The left OLED displays the current time in blue using a 12-hour format. Beneath the time, a second line of text alternates between the date, day of the week, and FORD TOUGH every ten seconds. The right OLED displays custom Ford graphics.</p>
+        <p>The RTC has a backup battery that allows it to continue keeping time even when the clock is disconnected from power.</p>
       </div>
       <figure class="frame">
         <a class="zoom" href="media/Best speedometer pic.JPG" title="Open full size"><img src="media/Best speedometer pic.JPG" alt="The completed speedometer clock"></a>
-        <figcaption>The completed clock with the electronics integrated into the repainted housing.</figcaption>
+        <figcaption>The completed clock with the OLED displays integrated into the repainted speedometer housing.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Assembly</p>
+        <h2>Putting it all together</h2>
+        <p>Once the individual electronic components were functioning, I integrated them into the original speedometer housing.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Integrating the electronics</h3>
+            <p>The OLED displays are positioned behind the front face of the speedometer. The Arduino boards, RTC, breadboard, and associated wiring are located behind the displays. The limited space inside the original housing required careful positioning of the electronic components.</p>
+          </div>
+          <figure class="frame">
+            <a class="zoom" href="media/Final Wiring.JPG" title="Open full size"><img src="media/Final Wiring.JPG" alt="Internal wiring and electronics"></a>
+            <figcaption>The internal wiring and electronic components of the completed clock.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3>Closing the housing</h3>
+            <p>A plastic container was attached to the back of the speedometer housing to enclose the Arduino boards, breadboard, and wiring. This provided additional space for the electronics without altering the appearance of the front of the speedometer.</p>
+          </div>
+          <figure class="frame">
+            <a class="zoom" href="media/Back of Housing.JPG" title="Open full size"><img src="media/Back of Housing.JPG" alt="Rear enclosure of the clock"></a>
+            <figcaption>The completed rear enclosure attached to the speedometer housing.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3>Powering the clock</h3>
+            <p>The Arduino boards are powered through USB cables connected to a wall adapter. The cables are routed through existing openings in the back of the speedometer housing. The clock begins displaying the time and graphics automatically when connected to power.</p>
+          </div>
+          <figure class="frame">
+            <a class="zoom" href="media/How it Powers.JPG" title="Open full size"><img src="media/How it Powers.JPG" alt="USB power connections"></a>
+            <figcaption>The USB power supply for the completed clock.</figcaption>
+          </figure>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -57,16 +100,16 @@
         <p class="eyebrow">Code</p>
         <h2>The Arduino programs</h2>
         <p>The programs were written in C++ using the Arduino IDE. They use the RTClib, Adafruit GFX, and Adafruit SSD1351 libraries to retrieve the time and control the OLED displays.</p>
-        <p>Relevant code excerpts are explained in detail on the <a href="components.html">Components page</a>.</p>
+        <p>Relevant code excerpts and wiring information are explained in more detail on the <a href="components.html">Components page</a>.</p>
       </div>
       <div class="cards">
         <a class="card" href="code/sketch_aug7a.ino">
-          <h3>Time and date display</h3>
-          <p>RTC communication, time formatting, and display updates.</p>
+          <h3>Left OLED display</h3>
+          <p>RTC communication, time formatting, and alternating date, weekday, and FORD TOUGH text.</p>
         </a>
         <a class="card" href="code/right_screen_images.ino">
-          <h3>Graphics display</h3>
-          <p>Custom Ford graphics and alternating display content.</p>
+          <h3>Right OLED display</h3>
+          <p>Custom Ford graphics and display programming.</p>
         </a>
       </div>
     </div>
@@ -81,9 +124,10 @@
           <table>
             <thead><tr><th>Objective</th><th>Result</th></tr></thead>
             <tbody>
-              <tr><td>Display the current time and date</td><td><span class="yes">Yes</span></td></tr>
+              <tr><td>Display the current time</td><td><span class="yes">Yes</span></td></tr>
+              <tr><td>Alternate between the date, weekday, and FORD TOUGH</td><td><span class="yes">Yes</span></td></tr>
               <tr><td>Display custom Ford graphics</td><td><span class="yes">Yes</span></td></tr>
-              <tr><td>Integrate electronics into the original housing</td><td><span class="yes">Yes</span></td></tr>
+              <tr><td>Integrate the electronics into the speedometer housing</td><td><span class="yes">Yes</span></td></tr>
               <tr><td>Restore and repaint the speedometer</td><td><span class="yes">Yes</span></td></tr>
               <tr><td>Use the original needle to indicate seconds</td><td><span class="no">Not achieved</span></td></tr>
             </tbody>
@@ -93,8 +137,8 @@
       <div>
         <p class="eyebrow">Next steps</p>
         <h2>Future improvements</h2>
-        <p>My original design included a servo motor that would move the speedometer needle to indicate the seconds, combining an analog display with the digital OLED displays.</p>
-        <p>However, the limited clearance between the needle and the OLED display caused the needle to collide with the display as it moved. This prevented the needle from moving freely, so the feature was not included in the final assembly.</p>
+        <p>My original design included a servo motor that would move the speedometer needle to indicate the seconds. This would combine an analog second hand with the digital time display while incorporating more of the original speedometer's functionality.</p>
+        <p>However, there was insufficient clearance between the needle and the OLED display. When the servo motor moved the needle, it collided with the display and could not move freely. As a result, this feature was not included in the final assembly.</p>
         <ul class="checklist">
           <li><strong>Redesign the needle mounting mechanism</strong> to provide sufficient clearance between the needle and the OLED display.</li>
           <li><strong>Reintegrate the servo motor</strong> and synchronize the needle position with the seconds reported by the RTC.</li>
